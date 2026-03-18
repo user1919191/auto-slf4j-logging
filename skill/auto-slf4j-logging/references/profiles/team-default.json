@@ -1,0 +1,61 @@
+{
+  "profile": "team-default",
+  "style": {
+    "prefer_kv": true
+  },
+  "format": {
+    "include_role": true,
+    "include_class": true,
+    "include_method": true,
+    "include_line": true,
+    "include_action": true,
+    "include_http_method": true,
+    "include_endpoint": true,
+    "include_trace_id": false,
+    "trace_source": "layout",
+    "trace_key": "traceId"
+  },
+  "levels": {
+    "method_entry": "debug",
+    "method_exit": "debug",
+    "biz_success": "info",
+    "recoverable_exception": "warn",
+    "unrecoverable_exception": "error"
+  },
+  "frequency": {
+    "loop_log_every_n": 100,
+    "exception_dedup_window_sec": 60,
+    "debug_sampling_rate": 0.01
+  },
+  "data_volume": {
+    "max_message_chars": 2048,
+    "max_collection_preview": 3,
+    "mask_fields": ["password", "token", "secret", "idCard", "phone"]
+  },
+  "performance": {
+    "require_guard_for_debug_heavy": true,
+    "ban_string_concat": true
+  },
+  "business": {
+    "min_business_method_lines": 5,
+    "allow_keyword_log_on_model": false
+  },
+  "max_keyword_logs_per_method": 2,
+  "external_call_patterns": [
+    "\\bRestTemplate\\b",
+    "\\bWebClient\\b",
+    "\\bFeign\\b",
+    "\\bFeignClient\\b",
+    "\\bOkHttp\\b",
+    "\\bHttpClient\\b",
+    "\\bJedis\\b",
+    "\\bRedisTemplate\\b",
+    "\\bKafkaTemplate\\b",
+    "\\bRabbitTemplate\\b",
+    "\\.postJson\\(",
+    "\\.send\\(",
+    "\\.execute\\(",
+    "\\.exchange\\(",
+    "\\.query\\("
+  ]
+}

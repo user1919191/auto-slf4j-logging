@@ -1,0 +1,5 @@
+version: 1
+interface:
+  display_name: Auto SLF4J Logging
+  short_description: Understand business code first, then insert profile-driven SLF4J logs with low overhead.
+  default_prompt: Analyze this Java class as business code, identify the right logging boundaries and fields, use team-default profile first, show suggest diff, then patch after confirmation.
